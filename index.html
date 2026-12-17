@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANJI JARVIS</title>
+
+<style>
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+h1 {
+  color: #00d9ff;
+  margin-top: 40px;
+}
+.circle {
+  width: 150px;
+  height: 150px;
+  border: 4px solid #00d9ff;
+  border-radius: 50%;
+  margin: 40px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  box-shadow: 0 0 25px #00d9ff;
+}
+button {
+  background: #00bcd4;
+  color: black;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 17px;
+  margin: 10px;
+}
+#output {
+  margin-top: 25px;
+  font-size: 18px;
+  color: #00eaff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ANJI JARVIS</h1>
+<p>Your Personal Voice Assistant</p>
+
+<div class="circle">🤖</div>
+
+<button onclick="startJarvis()">🎤 Speak</button>
+<button onclick="speak('Hello! I am Anji Jarvis.')">
+Test Voice</button>
+
+<p id="output">Hello! How can I help you?</p>
+
+<script>
+function speak(text) {
+  document.getElementById("output").innerText = text;
+
+  let voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "en-IN";
+  speechSynthesis.speak(voice);
+}
+
+function startJarvis() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    speak("Speech recognition is not supported in this browser.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "te-IN";
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    let command = event.results[0][0].transcript;
+    document.getElementById("output").innerText = command;
+
+    if (command.includes("హలో") ||
+        command.toLowerCase().includes("hello")) {
+      speak("హలో! నేను ANJI JARVIS.");
+    }
+    else if (command.includes("నీ పేరు")) {
+      speak("నా పేరు ANJI JARVIS.");
+    }
+    else if (command.includes("ఎలా ఉన్నావు")) {
+      speak("నేను బాగున్నాను. మీకు ఎలా సహాయం చేయగలను?");
+    }
+    else {
+      speak("మీరు చెప్పింది విన్నాను. మరింత AI ఫీచర్లు త్వరలో జోడిస్తాం.");
+    }
+  };
+
+  recognition.onerror = function() {
+    speak("Please try again.");
+  };
+}
+</script>
+
+</body>
+</html>
